@@ -115,7 +115,7 @@ VERSION:2.0
 BEGIN:VEVENT
 DTSTART:20261228T113000
 DTEND:20261228T160000
-SUMMARY:Maya & Arjun's Wedding
+SUMMARY:Rhea & Ashley's Wedding
 LOCATION:Ramada By Wyndham, Kumbalam, Panangad, Kochi, Kerala
 DESCRIPTION:Join us for our wedding celebration!
 END:VEVENT
