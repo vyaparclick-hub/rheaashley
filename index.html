@@ -182,42 +182,18 @@
       Kindly respond by <strong>26 December 2026</strong>
     </p>
 
-    <form class="rsvp-form glass reveal" id="rsvp-form" action="https://formspree.io/f/mjywraee" method="POST">
-      <!-- Guest Name -->
-      <div class="form-group">
-        <label for="guest-name">Guest Name</label>
-        <input type="text" id="guest-name" name="guest_name" placeholder="Your full name" required>
-      </div>
-
-      <!-- Confirmation of Attendance -->
-      <div class="form-group">
-        <label>Will you be attending?</label>
-        <div class="radio-group">
-          <label class="radio-option">
-            <input type="radio" name="attendance" value="Yes, I will attend" required>
-            <span>Yes, I will attend</span>
-          </label>
-          <label class="radio-option">
-            <input type="radio" name="attendance" value="No, I cannot attend">
-            <span>No, I cannot attend</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- Number of People Attending -->
-      <div class="form-group">
-        <label for="guests">Number of people attending (including you)</label>
-        <input type="number" id="guests" name="guests" min="1" max="10" value="1" required>
-      </div>
-
-      <!-- Dietary Requirements -->
-      <div class="form-group">
-        <label for="dietary">Dietary requirements (if any)</label>
-        <textarea id="dietary" name="dietary" rows="3" placeholder="e.g. Vegetarian, gluten-free, allergies..."></textarea>
-      </div>
-
-      <button type="submit" class="btn">Send RSVP ♡</button>
-    </form>
+    <div class="google-form-wrapper glass reveal">
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSck4BW7eAmNIzoFaDHFXupzrdf_XbA_IY1AIOlHEmCMfrWZfw/viewform?usp=publish-editor"
+        width="100%"
+        height="900"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        loading="lazy">
+        Loading…
+      </iframe>
+    </div>
   </div>
 </section>
 
