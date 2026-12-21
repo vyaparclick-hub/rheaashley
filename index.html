@@ -86,36 +86,14 @@
         <h2 class="section-title shimmer">How we got here</h2>
         <div class="timeline">
           <div class="timeline-item glass reveal">
-            <span class="timeline-year">2019</span>
-              <div class="parallax-container">
-                <img src="images/timeline1.jpg" alt="2019" class="timeline-img parallax-img">
-            </div><!-- പുതിയത് -->
-            <h3>A borrowed umbrella</h3>
-            <p>A downpour outside a Charleston bookshop...</p>
+           
+              
+            <h3></h3>
+            <p><b></b>Two lives, two families, and a beautiful beginning. We are delighted to have our loved ones join us as we celebrate this special milestone and take the first step towards a lifetime together.</b></p>
           </div>
-          <div class="timeline-item glass reveal">
-            <span class="timeline-year">2021</span>
-            <div class="parallax-container">
-              <img src="images/timeline2.jpg" alt="2021" class="timeline-img parallax-img">
-            </div>
-            <h3>A standing Sunday invitation</h3>
-            <p>Her family one week, his the next, for two whole years. We learned each other's coffee orders, each other's cousins.</p>
-          </div>
-          <div class="timeline-item glass reveal">
-            <span class="timeline-year">2024</span>
-            <div class="parallax-container">
-              <img src="images/timeline3.jpg" alt="2024" class="timeline-img parallax-img">
-            </div>
-            <h3>The question by the water</h3>
-            <p>On an ordinary Sunday by the Ashley River, Rhea said yes before he finished the sentence..</p>
-          </div>
-          <div class="timeline-item glass reveal">
-            <span class="timeline-year">2027</span>
-            <div class="parallax-container">
-              <img src="images/timeline4.png" alt="2027" class="timeline-img parallax-img">
-            </div>
+          
             <h3>Now it's your turn</h3>
-            <p>One June evening, everyone we love on one lawn. That's the whole plan, and it's our favourite one yet.</p>
+            <p>This December day, two hearts becoming one, and everyone we love gathered on a single lawn. That is the whole plan, and the beginning of our forever.</p>
           </div>
         </div>
       </div>
@@ -194,34 +172,54 @@
       </div>
     </section>
 
+    
     <!-- RSVP -->
-    <section class="rsvp-section section-bg" style="background-image: url('images/bg-rsvp.jpg');">
-      <div class="section-overlay"></div>
-      <div class="section-content">
-        <h2 class="section-title shimmer">Say you'll be there</h2>
-        <form class="rsvp-form glass reveal" id="rsvp-form" action="https://formspree.io/f/mjywraee" method="POST">
-          <div class="form-step active" data-step="1">
-            <label>Your Name</label>
-            <input type="text" name="name" required>
-            <button type="button" class="btn next-step">Next →</button>
-          </div>
-          <div class="form-step" data-step="2">
-            <label>Number of guests (including you)</label>
-            <input type="number" name="guests" min="1" value="1">
-            <button type="button" class="btn prev-step">← Back</button>
-            <button type="button" class="btn next-step">Next →</button>
-          </div>
-          <div class="form-step" data-step="3">
-            <label>Dietary requirements / special requests</label>
-            <textarea name="requests" rows="3" maxlength="300"></textarea>
-            <label>Song request</label>
-            <input type="text" name="song" placeholder="What song will get you dancing?">
-            <button type="button" class="btn prev-step">← Back</button>
-            <button type="submit" class="btn">Send RSVP ♡</button>
-          </div>
-        </form>
+<section class="rsvp-section section-bg" style="background-image: url('images/bg-rsvp.jpg');">
+  <div class="section-overlay"></div>
+  <div class="section-content">
+    <h2 class="section-title shimmer">Will you join us?</h2>
+    <p class="rsvp-deadline reveal">
+      Kindly respond by <strong>26 December 2026</strong>
+    </p>
+
+    <form class="rsvp-form glass reveal" id="rsvp-form" action="https://formspree.io/f/mjywraee" method="POST">
+      <!-- Guest Name -->
+      <div class="form-group">
+        <label for="guest-name">Guest Name</label>
+        <input type="text" id="guest-name" name="guest_name" placeholder="Your full name" required>
       </div>
-    </section>
+
+      <!-- Confirmation of Attendance -->
+      <div class="form-group">
+        <label>Will you be attending?</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="attendance" value="Yes, I will attend" required>
+            <span>Yes, I will attend</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="attendance" value="No, I cannot attend">
+            <span>No, I cannot attend</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Number of People Attending -->
+      <div class="form-group">
+        <label for="guests">Number of people attending (including you)</label>
+        <input type="number" id="guests" name="guests" min="1" max="10" value="1" required>
+      </div>
+
+      <!-- Dietary Requirements -->
+      <div class="form-group">
+        <label for="dietary">Dietary requirements (if any)</label>
+        <textarea id="dietary" name="dietary" rows="3" placeholder="e.g. Vegetarian, gluten-free, allergies..."></textarea>
+      </div>
+
+      <button type="submit" class="btn">Send RSVP ♡</button>
+    </form>
+  </div>
+</section>
 
     <!-- FAQ -->
     <section class="faq-section section-bg" style="background-image: url('images/bg-faq.jpg');">
