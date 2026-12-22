@@ -1479,3 +1479,66 @@ body.audio-reactive.music-playing::before {
   cursor: pointer;
   z-index: 2;
 }
+
+
+/* ===== CUSTOM ENGAGEMENT RSVP ===== */
+.rsvp-deadline {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: 25px;
+  font-style: italic;
+}
+.rsvp-deadline strong { color: var(--gold); font-weight: 600; }
+
+.rsvp-form .form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+.rsvp-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rsvp-form input[type="text"],
+.rsvp-form select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: rgba(255,255,255,0.9);
+  color: var(--dark);
+}
+.rsvp-form .radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rsvp-form .radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.85);
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.95rem;
+  color: var(--dark);
+}
+.rsvp-form .radio-option:hover {
+  border-color: var(--gold);
+  background: rgba(201,169,110,0.08);
+}
+.rsvp-form .radio-option input[type="radio"] {
+  accent-color: var(--gold);
+  width: 18px; height: 18px;
+}
+.rsvp-form .form-group.hidden-group { display: none; }

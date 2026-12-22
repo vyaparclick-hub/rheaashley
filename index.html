@@ -173,27 +173,60 @@
     </section>
 
     
-    <!-- RSVP -->
+<!-- RSVP -->
 <section class="rsvp-section section-bg" style="background-image: url('images/bg-rsvp.jpg');">
   <div class="section-overlay"></div>
   <div class="section-content">
     <h2 class="section-title shimmer">Will you join us?</h2>
     <p class="rsvp-deadline reveal">
-      Kindly respond by <strong>26 December 2026</strong>
+      Kindly respond by <strong>15 November 2026</strong>
     </p>
 
-    <div class="google-form-wrapper glass reveal">
-      <iframe
-        src="https://docs.google.com/forms/d/e/1FAIpQLSeHYAPzJ5ryY3LfB1pduj7JeblNbdYWyfaYPZ84J-BNCJe2sQ/viewform?usp=publish-editor"
-        width="100%"
-        height="900"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0"
-        loading="lazy">
-        Loading…
-      </iframe>
-    </div>
+    <form class="rsvp-form glass reveal" id="rsvp-form">
+      <!-- Guest Name -->
+      <div class="form-group">
+        <label for="guest-name">Your Name *</label>
+        <input type="text" id="guest-name" name="guest_name" placeholder="Your full name" required>
+      </div>
+
+      <!-- Attendance -->
+      <div class="form-group">
+        <label>Can you attend? *</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="attendance" value="Yes, I'll be there" required>
+            <span>Yes, I'll be there</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="attendance" value="Sorry, can't make it">
+            <span>Sorry, can't make it</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Number of people -->
+      <div class="form-group" id="guests-group">
+        <label for="guests">Number of people attending (including you) *</label>
+        <select id="guests" name="guests" required>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+        </select>
+      </div>
+
+      <!-- Dietary requirements -->
+      <div class="form-group" id="dietary-group">
+        <label for="dietary">Dietary requirements (if any)</label>
+        <input type="text" id="dietary" name="dietary" placeholder="e.g. Vegetarian, allergies...">
+      </div>
+
+      <button type="submit" class="btn">Send RSVP ♡</button>
+    </form>
   </div>
 </section>
 

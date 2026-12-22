@@ -155,31 +155,68 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   });
 });
 
-// ===== 7. RSVP MULTI-STEP =====
-let currentStep = 1;
-const totalSteps = 3;
+// ===== 7. ENGAGEMENT RSVP =====
+const rsvpForm = document.getElementById('rsvp-form');
+if (rsvpForm) {
+  const guestsGroup = document.getElementById('guests-group');
+  const dietaryGroup = document.getElementById('dietary-group');
 
-document.querySelectorAll('.next-step').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (currentStep < totalSteps) {
-      document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
-      currentStep++;
-      document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.add('active');
-    }
+  // "Sorry, can't make it" തിരഞ്ഞെടുത്താൽ guests/dietary ഒഴിവാക്കുക
+  rsvpForm.querySelectorAll('input[name="attendance"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (radio.value === 'Sorry, can\'t make it') {
+        guestsGroup.classList.add('hidden-group');
+        dietaryGroup.classList.add('hidden-group');
+        document.getElementById('guests').required = false;
+      } else {
+        guestsGroup.classList.remove('hidden-group');
+        dietaryGroup.classList.remove('hidden-group');
+        document.getElementById('guests').required = true;
+      }
+    });
   });
-});
 
-document.querySelectorAll('.prev-step').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (currentStep > 1) {
-      document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
-      currentStep--;
-      document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.add('active');
-    }
+  rsvpForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+
+    const formData = new FormData(rsvpForm);
+    const data = {
+      guest_name: formData.get('guest_name'),
+      attendance: formData.get('attendance'),
+      guests: formData.get('guests') || '0',
+      dietary: formData.get('dietary') || 'None'
+    };
+
+    fetch('https://script.google.com/macros/s/AKfycbzWez8eIs3DnQ4g33xRPE3Q7EH5BXtL-hlVp1oXeK1-x9dNyHqHfMetvyx29cjuoQqS/exec', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      headers: { 'Content-Type': 'text/plain' }
+    })
+    .then(response => {
+      if (response.ok) {
+        alert('Thank you for your RSVP! ♡');
+        rsvpForm.reset();
+        guestsGroup.classList.remove('hidden-group');
+        dietaryGroup.classList.remove('hidden-group');
+      } else {
+        alert('Oops! Something went wrong. Please try again.');
+      }
+    })
+    .catch(() => {
+      alert('Network error. Please check your connection.');
+    })
+    .finally(() => {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    });
   });
-});
-
-// ===== 8. WISHING WALL (FORMSPREE) =====
+}
+// ===== 8. WISHING WALL (GOOGLE SHEET) =====
 const wishForm = document.getElementById('wish-form');
 const wishesDisplay = document.getElementById('wishes-display');
 
@@ -195,25 +232,28 @@ if (wishForm) {
     submitBtn.textContent = 'Sending...';
     submitBtn.disabled = true;
 
-    const formData = new FormData(wishForm);
+    const data = {
+      wish_name: name,
+      wish_message: message
+    };
 
-    fetch(wishForm.action, {
+    fetch('https://script.google.com/macros/s/AKfycbws_b3uVu7Bzl3QjMOeYy2vjMjGCV4qCvQ2SqowfYBH7gQABYXPh2dNgGiiIBxEaUH7cA/exec', {
       method: 'POST',
-      body: formData,
-      headers: { 'Accept': 'application/json' }
+      body: JSON.stringify(data),
+      headers: { 'Content-Type': 'text/plain' }
     })
     .then(response => {
       if (response.ok) {
         alert('Thank you! Your beautiful wish has been sent to the couple. ♡');
         wishForm.reset();
         if(wishesDisplay) {
-        const newWish = document.createElement('div');
-        newWish.className = 'wish-card';
-        newWish.innerHTML = `<strong>${name}</strong> - <p>${message}</p>`;
-        newWish.style.left = Math.random() * 80 + 'vw'; // റാൻഡം പൊസിഷൻ
-        newWish.style.animationDuration = (10 + Math.random() * 10) + 's'; // റാൻഡം സ്പീഡ്
-        wishesDisplay.prepend(newWish);
-      }
+          const newWish = document.createElement('div');
+          newWish.className = 'wish-card';
+          newWish.innerHTML = `<strong>${name}</strong> - <p>${message}</p>`;
+          newWish.style.left = Math.random() * 80 + 'vw';
+          newWish.style.animationDuration = (10 + Math.random() * 10) + 's';
+          wishesDisplay.prepend(newWish);
+        }
       } else {
         alert('Oops! Something went wrong. Please try again.');
       }
