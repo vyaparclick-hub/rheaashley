@@ -458,13 +458,13 @@ loveStyle.innerHTML = `
 document.head.appendChild(loveStyle);
 
 // ===== PWA SERVICE WORKER =====
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(err => {
-      console.log('ServiceWorker registration failed: ', err);
-    });
-  });
-}
+//if ('serviceWorker' in navigator) {
+  //window.addEventListener('load', () => {
+   // navigator.serviceWorker.register('/sw.js').catch(err => {
+     // console.log('ServiceWorker registration failed: ', err);
+    ///});
+  //});
+//}
 
 // ===== TIMELINE PARALLAX =====
 window.addEventListener('scroll', () => {
