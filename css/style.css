@@ -1353,7 +1353,7 @@ body.dark-mode .wave-divider .hero-wave {
 /* ===== FLOATING WISHES ===== */
 .floating-wishes {
   position: relative;
-  height: 300px;
+  height: 80px;
   overflow: hidden;
 }
 .floating-wishes .wish-card {
